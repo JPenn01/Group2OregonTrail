@@ -5,6 +5,8 @@
 // Make sure to include the required files
 // Brining in setup.rs (Part 1s file)
 use crate::setup;
+// travel.rs (part 3 file)
+use crate::travel;
 // Adding GameOver and GameState
 use crate::types::{GameOver, GameState};
 
@@ -23,11 +25,15 @@ fn play_turn(state: &mut GameState) -> Result<(), GameOver> {
 
 
     // Get the new eating level
-    // Calculate mileage for this turn
+    travel::choose_eating_level(state)?;
 
+    // Calculate mileage for this turn
+    travel::calculate_daily_mileage(state);
 
     // Handle the rider encounter possibility
-
+    if let Some(looks) = travel::rider_encounter_roll(state.mileage) {
+	travel::resolve_rider_encounter(state, looks)?;
+    }
 
     // Check for random event and apply event if needed
 
