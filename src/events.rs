@@ -8,23 +8,6 @@
 //! placeholder module, it is ungraded, and the rest of the game builds and runs against it.
 
 use crate::types::{EventKind, GameOver, GameState};
-<<<<<<< HEAD
-
-/// Rolls a random percentage and returns the matching event from the event table.
-///
-/// Skeleton returns `EventKind::HelpfulIndians`.
-pub fn roll_random_event() -> EventKind {
-    EventKind::HelpfulIndians
-}
-
-/// Applies one event's message and losses. Returns `Err` if the event ends the game.
-///
-/// Skeleton does nothing and returns `Ok(())`.
-pub fn apply_event(state: &mut GameState, event: EventKind) -> Result<(), GameOver> {
-    Ok(())
-}
-
-=======
 use crate::rng::rnd;
 /// Rolls a random percentage and returns the matching event from the event table.
 ///
@@ -129,7 +112,6 @@ pub fn apply_event(
 
     Ok(())
 }
->>>>>>> 06de3b1d2a1127313c5f4c7c04c41ed73672bc09
 /// Mountain crossing past mile 950: rugged mountains, South Pass, Blue Mountains.
 ///
 /// Skeleton does nothing and returns `Ok(())`.
