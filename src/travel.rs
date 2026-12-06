@@ -5,6 +5,7 @@
 //! signature unless your team and instructor agree to change it.
 
 use crate::types::{EatingLevel, GameOver, GameState};
+use crate::fort_hunting::shooting_challenge;
 
 /// What the riders *look* like. The truth can differ (see `resolve_rider_encounter`).
 /// This type belongs to Part 3 alone.
