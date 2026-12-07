@@ -9,6 +9,8 @@ use crate::setup;
 use crate::travel;
 // Adding GameOver and GameState
 use crate::types::{GameOver, GameState};
+// Add events
+use crate::events;
 
 // One full turn. Any `Err` ends the game.
 // Here im borrowing the GameState with mut, it will return OK(()) if the turn went fine or will give you a gameover err if the game needs to end
@@ -35,11 +37,10 @@ fn play_turn(state: &mut GameState) -> Result<(), GameOver> {
 	travel::resolve_rider_encounter(state, looks)?;
     }
 
-    // Check for random event and apply event if needed
+    let event = events::roll_random_event();
+    events::apply_event(state, event)?;
 
-
-    // Cross the mountains
-
+    events::cross_mountains(state)?;
 
     Ok(())
 }
@@ -67,19 +68,19 @@ pub fn run() {
     loop {
 	if let Err(cause) = play_turn(&mut state) {
 	    //Part 4s work
-	    println!("GAME OVER: {:?}", cause); //This will print the GameOver Err that made the game over until the ending part is coded
+	    events::resolve_ending(&state, cause); //This will print the GameOver Err that made the game over until the ending part is coded
 	    return;
 	}
 
 	if state.mileage >= 2040.0 {
 	    //Part 4s work
-	    println!("YOU MADE IT TO OREGON CITY"); // Just displays you made it to Oregon City for now until part 4s part is implemented
+	    events::arrive_at_oregon_city(&mut state); // Just displays you made it to Oregon City for now until part 4s part is implemented
 	    return;
 	}
 	// This will advance the turn's date and will give a game over if you go to 20 turns
 	if let Err(cause) = setup::advance_turn_date(&mut state) {
 	    // Part 4s work
-	    println!("GAME OVER: {:?}", cause); //This will again just show why it ended until part 4s code is added
+	    events::resolve_ending(&state, cause); //This will again just show why it ended until part 4s code is added
 	    return;
 	}
     }
