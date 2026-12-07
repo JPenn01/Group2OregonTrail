@@ -1,0 +1,42 @@
+  GNU nano 7.2                                                                                                                      bugs_checkpoint3.txt *
+Bugs found from testing
+
+Part 4
+- resolve_ending() still prints placeholder ending text
+- arrive_at_oregon_city() not yet tested
+- cross_mountains() needs more testing
+
+Part 1 / Setup
+- Purchase system allows user to keep retrying after overbudget (verify intended behavior)
+
+General
+- Need additional playthrough testing for late-game events
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BUgs found through playtesting
+for checkpoint 3
+
+Part 4
+- resolve_ending() still uses placeholder output.
+- arrive_at_oregon_city() not fully implemented.
+- cross_mountains() needs more testing.
+
+Part 3
+- Need additional mileage testing
+
+Part 2
+- Need more hunting scenario testing
