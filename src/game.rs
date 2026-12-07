@@ -15,6 +15,11 @@ use crate::events;
 // One full turn. Any `Err` ends the game.
 // Here im borrowing the GameState with mut, it will return OK(()) if the turn went fine or will give you a gameover err if the game needs to end
 fn play_turn(state: &mut GameState) -> Result<(), GameOver> {
+   let event = events::roll_random_event();
+   events::apply_event(state, event)?;
+
+   events::cross_mountains(state)?;
+
     // Apply doctors bill if needed
 // This calls the doctors bill function, and if you can't afford it, it will stop the turn and give a gameover
     setup::apply_doctor_bill(state)?;
